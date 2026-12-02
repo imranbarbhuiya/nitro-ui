@@ -63,7 +63,9 @@ export function inlinePlatform(platform: BundlePlatform): Plugin {
             }
             const match = values.properties.find(property => property.type === 'Property' && propertyName(property.key) === platform)
             if (match === undefined || match.type !== 'Property') {
-              context.error(`Platform.select is missing a '${platform}' key.`, node.start)
+              if (platform === 'macos') {
+                context.error(`Platform.select is missing a '${platform}' key.`, node.start)
+              }
               return
             }
             const separator = statementStarts.has(node.start) ? ';' : ''
