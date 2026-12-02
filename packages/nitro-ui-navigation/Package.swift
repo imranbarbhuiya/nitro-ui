@@ -14,7 +14,11 @@ let cxxSettings: [CXXSetting] = [
   .define("NDEBUG", .when(configuration: .release)),
   .disableWarning("nullability-extension"),
 ]
-let swiftSources = ["Sources/NitroUINavigation", "\(generated)/apple/swift"]
+let isMacOS = ProcessInfo.processInfo.environment["NITRO_UI_PLATFORM"] == "macos"
+let swiftSources = [
+  isMacOS ? "Sources/NitroUINavigationMac" : "Sources/NitroUINavigation",
+  "\(generated)/apple/swift",
+]
 let bridgeSources = [
   "c++", "NitroUINavigation-Swift-Cxx-Bridge.cpp", "NitroUINavigationAutolinking.cpp",
 ]

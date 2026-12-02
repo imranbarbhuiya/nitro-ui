@@ -1,10 +1,66 @@
 // swift-tools-version: 6.4
 
+import Foundation
 import PackageDescription
+
+let isMacOS = ProcessInfo.processInfo.environment["NITRO_UI_PLATFORM"] == "macos"
+
+let runtimeTarget: Target =
+    if isMacOS {
+        .target(
+            name: "NitroUIRuntime",
+            dependencies: [
+                "NitroUIRuntimeCxx",
+                .product(name: "NitroModules", package: "nitro-core"),
+                .product(name: "NitroUIRenderer", package: "nitro-ui-renderer"),
+            ],
+            path: "Sources",
+            exclude: [
+                "NitroUIRuntime/DevLoader.swift",
+                "NitroUIRuntime/NitroUIAppDelegate.swift",
+                "NitroUIRuntime/NitroUISceneDelegate.swift",
+                "NitroUIRuntimeCxx",
+            ],
+            sources: [
+                "NitroUIRuntime/JSRuntime.swift",
+                "NitroUIRuntime/PreparedJavaScript.swift",
+                "NitroUIRuntimeMac",
+            ],
+            cxxSettings: [
+                .define("DEBUG", .when(configuration: .debug)),
+                .define("NDEBUG", .when(configuration: .release)),
+            ],
+            swiftSettings: [
+                .enableUpcomingFeature("InternalImportsByDefault"),
+                .enableUpcomingFeature("MemberImportVisibility"),
+                .interoperabilityMode(.Cxx),
+                .unsafeFlags(["-Xfrontend", "-clang-header-expose-decls=has-expose-attr-or-stdlib"]),
+            ]
+        )
+    } else {
+        .target(
+            name: "NitroUIRuntime",
+            dependencies: [
+                "NitroUIRuntimeCxx",
+                .product(name: "NitroModules", package: "nitro-core"),
+                .product(name: "NitroUIRenderer", package: "nitro-ui-renderer"),
+            ],
+            cxxSettings: [
+                .define("DEBUG", .when(configuration: .debug)),
+                .define("NDEBUG", .when(configuration: .release)),
+            ],
+            swiftSettings: [
+                .enableUpcomingFeature("InternalImportsByDefault"),
+                .enableUpcomingFeature("MemberImportVisibility"),
+                .interoperabilityMode(.Cxx),
+                .unsafeFlags(["-Xfrontend", "-clang-header-expose-decls=has-expose-attr-or-stdlib"]),
+            ]
+        )
+    }
 
 let package = Package(
     name: "NitroUIRuntime",
-    platforms: [.iOS(.v16)],
+    platforms: [.iOS(.v16), .macOS(.v13)],
     products: [
         .library(name: "NitroUIRuntime", targets: ["NitroUIRuntime"]),
     ],
@@ -35,24 +91,7 @@ let package = Package(
                 .disableWarning("nullability-extension"),
             ]
         ),
-        .target(
-            name: "NitroUIRuntime",
-            dependencies: [
-                "NitroUIRuntimeCxx",
-                .product(name: "NitroModules", package: "nitro-core"),
-                .product(name: "NitroUIRenderer", package: "nitro-ui-renderer"),
-            ],
-            cxxSettings: [
-                .define("DEBUG", .when(configuration: .debug)),
-                .define("NDEBUG", .when(configuration: .release)),
-            ],
-            swiftSettings: [
-                .enableUpcomingFeature("InternalImportsByDefault"),
-                .enableUpcomingFeature("MemberImportVisibility"),
-                .interoperabilityMode(.Cxx),
-                .unsafeFlags(["-Xfrontend", "-clang-header-expose-decls=has-expose-attr-or-stdlib"]),
-            ]
-        ),
+        runtimeTarget,
     ],
     cxxLanguageStandard: .cxx20
 )
