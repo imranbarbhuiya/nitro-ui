@@ -36,6 +36,7 @@
       "name": "nitro-ui-macos-example",
       "dependencies": {
         "nitro-ui-core": "workspace:*",
+        "nitro-ui-desktop": "workspace:*",
         "nitro-ui-renderer": "workspace:*",
         "nitro-ui-runtime": "workspace:*",
         "react": "^19.3.0",
@@ -127,6 +128,20 @@
         "nitro-core": "catalog:",
       },
       "devDependencies": {
+        "nitrogen": "catalog:",
+      },
+    },
+    "packages/nitro-ui-desktop": {
+      "name": "nitro-ui-desktop",
+      "version": "0.0.1",
+      "dependencies": {
+        "nitro-core": "catalog:",
+        "nitro-ui-core": "workspace:*",
+        "nitro-ui-renderer": "workspace:*",
+        "react": "19.3.0",
+      },
+      "devDependencies": {
+        "@types/react": "19.3.0",
         "nitrogen": "catalog:",
       },
     },
@@ -607,6 +622,8 @@
     "nitro-ui-cli": ["nitro-ui-cli@workspace:packages/nitro-ui-cli"],
 
     "nitro-ui-core": ["nitro-ui-core@workspace:packages/nitro-ui-core"],
+
+    "nitro-ui-desktop": ["nitro-ui-desktop@workspace:packages/nitro-ui-desktop"],
 
     "nitro-ui-dev": ["nitro-ui-dev@workspace:packages/nitro-ui-dev"],
 
