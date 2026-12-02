@@ -62,7 +62,10 @@ export function inlinePlatform(platform: BundlePlatform): Plugin {
               if (property.type !== 'Property' || property.computed || property.kind !== 'init' || property.method) return
             }
             const match = values.properties.find(property => property.type === 'Property' && propertyName(property.key) === platform)
-            if (match === undefined || match.type !== 'Property') return
+            if (match === undefined || match.type !== 'Property') {
+              context.error(`Platform.select is missing a '${platform}' key.`, node.start)
+              return
+            }
             const separator = statementStarts.has(node.start) ? ';' : ''
             output.overwrite(node.start, node.end, `${separator}(${code.slice(match.value.start, match.value.end)})`)
           },
