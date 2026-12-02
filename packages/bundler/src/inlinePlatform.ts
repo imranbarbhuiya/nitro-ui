@@ -2,7 +2,7 @@ import { ScopeTracker, walk } from 'oxc-walker'
 import { RolldownMagicString, type Plugin } from 'rolldown'
 import type { ESTree } from 'rolldown/utils'
 
-export type BundlePlatform = 'ios' | 'android'
+export type BundlePlatform = 'ios' | 'android' | 'macos'
 
 // Replaces `Platform.OS` with `platform`, and `Platform.select({ ios: a, android: b })` with the value for `platform`, so the bundle leaves out the other value.
 export function inlinePlatform(platform: BundlePlatform): Plugin {

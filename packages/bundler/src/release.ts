@@ -15,7 +15,7 @@ export function bundleRelease(entry: string, file: string, assetCatalog?: string
 
 /** Emit application bytecode and its matching native framework for a Release build. */
 export function bundleStaticFramework(entry: string, file: string, frameworkSource: string, assetsDirectory: string, platform: BundlePlatform = 'ios', reactCompiler?: boolean) {
-  const assets = platform === 'ios' ? { assetCatalog: assetsDirectory } : { androidAssetsDirectory: assetsDirectory }
+  const assets = platform === 'ios' || platform === 'macos' ? { assetCatalog: assetsDirectory } : { androidAssetsDirectory: assetsDirectory }
   return buildRelease(entry, file, { ...assets, mode: 'production', platform: platform, reactCompiler: reactCompiler }, frameworkSource)
 }
 
@@ -47,7 +47,7 @@ async function buildRelease(entry: string, file: string, options: BundleOptions,
       await writeFile(framework, split.framework)
       await writeFile(source, split.app)
       await compile(shermesPath, ['-w', '-emit-c', '-exported-unit=nitro_framework', '-o', 'framework.c', 'framework.js'], directory)
-      if (options.platform === 'ios') {
+      if (options.platform === 'ios' || options.platform === 'macos') {
         await appendFile(unit, `
 #include <NitroUIRuntimeCxx/StaticFramework.h>
 
