@@ -32,6 +32,22 @@
         "nitro-ui-layout-yoga": "workspace:*",
       },
     },
+    "apps/macos-demo": {
+      "name": "nitro-ui-macos-demo",
+      "dependencies": {
+        "nitro-ui-core": "workspace:*",
+        "nitro-ui-desktop": "workspace:*",
+        "nitro-ui-glass": "workspace:*",
+        "nitro-ui-renderer": "workspace:*",
+        "nitro-ui-runtime": "workspace:*",
+        "react": "^19.3.0",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "@types/react": "^19.3.0",
+        "nitro-ui-bundler": "workspace:*",
+      },
+    },
     "apps/macos-example": {
       "name": "nitro-ui-macos-example",
       "dependencies": {
@@ -649,6 +665,8 @@
     "nitro-ui-layout-starlight": ["nitro-ui-layout-starlight@workspace:packages/nitro-ui-layout-starlight"],
 
     "nitro-ui-layout-yoga": ["nitro-ui-layout-yoga@workspace:packages/nitro-ui-layout-yoga"],
+
+    "nitro-ui-macos-demo": ["nitro-ui-macos-demo@workspace:apps/macos-demo"],
 
     "nitro-ui-macos-example": ["nitro-ui-macos-example@workspace:apps/macos-example"],
 
