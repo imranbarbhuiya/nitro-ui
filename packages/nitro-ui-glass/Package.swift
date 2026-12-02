@@ -14,7 +14,11 @@ let cxxSettings: [CXXSetting] = [
   .define("NDEBUG", .when(configuration: .release)),
   .disableWarning("nullability-extension"),
 ]
-let swiftSources = ["ios", "\(generated)/apple/swift"]
+let isMacOS = ProcessInfo.processInfo.environment["NITRO_UI_PLATFORM"] == "macos"
+let swiftSources = [
+  isMacOS ? "macos" : "ios",
+  "\(generated)/apple/swift",
+]
 let bridgeSources = ["c++", "NitroGlass-Swift-Cxx-Bridge.cpp", "NitroGlassAutolinking.cpp"]
 
 // Bare-host integration. Nitrogen generates the bindings; this manifest owns the targets.
