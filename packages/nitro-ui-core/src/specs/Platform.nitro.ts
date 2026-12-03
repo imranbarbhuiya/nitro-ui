@@ -2,7 +2,7 @@ import { Android, iOS, type HybridObject } from 'nitro-core'
 
 export * from '#nitro/Platform'
 
-export type PlatformOS = 'ios' | 'android' | 'macos'
+export type PlatformOS = 'ios' | 'android'
 
 /** Reports the platform the app runs on. */
 @Android({

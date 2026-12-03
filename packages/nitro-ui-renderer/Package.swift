@@ -14,11 +14,7 @@ let cxxSettings: [CXXSetting] = [
   .define("NDEBUG", .when(configuration: .release)),
   .disableWarning("nullability-extension"),
 ]
-let isMacOS = ProcessInfo.processInfo.environment["NITRO_UI_PLATFORM"] == "macos"
-let swiftSources = [
-  isMacOS ? "Sources/NitroUIRendererMac" : "Sources/NitroUIRenderer",
-  "\(generated)/apple/swift",
-]
+let swiftSources = ["Sources/NitroUIRenderer", "\(generated)/apple/swift"]
 let bridgeSources = [
   "c++", "NitroUIRenderer-Swift-Cxx-Bridge.cpp", "NitroUIRendererAutolinking.cpp",
 ]

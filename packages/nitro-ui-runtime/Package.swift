@@ -1,13 +1,10 @@
 // swift-tools-version: 6.4
 
-import Foundation
 import PackageDescription
-
-let isMacOS = ProcessInfo.processInfo.environment["NITRO_UI_PLATFORM"] == "macos"
 
 let package = Package(
     name: "NitroUIRuntime",
-    platforms: [.iOS(.v16), .macOS(.v13)],
+    platforms: [.iOS(.v16)],
     products: [
         .library(name: "NitroUIRuntime", targets: ["NitroUIRuntime"]),
     ],
@@ -45,22 +42,6 @@ let package = Package(
                 .product(name: "NitroModules", package: "nitro-core"),
                 .product(name: "NitroUIRenderer", package: "nitro-ui-renderer"),
             ],
-            path: isMacOS ? "Sources" : nil,
-            exclude: isMacOS
-                ? [
-                    "NitroUIRuntime/DevLoader.swift",
-                    "NitroUIRuntime/NitroUIAppDelegate.swift",
-                    "NitroUIRuntime/NitroUISceneDelegate.swift",
-                    "NitroUIRuntimeCxx",
-                ]
-                : [],
-            sources: isMacOS
-                ? [
-                    "NitroUIRuntime/JSRuntime.swift",
-                    "NitroUIRuntime/PreparedJavaScript.swift",
-                    "NitroUIRuntimeMac",
-                ]
-                : nil,
             cxxSettings: [
                 .define("DEBUG", .when(configuration: .debug)),
                 .define("NDEBUG", .when(configuration: .release)),
